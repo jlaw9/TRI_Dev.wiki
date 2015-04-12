@@ -12,19 +12,19 @@ Here is an example excel document from the Wales project used to push the data f
 
 | **ID** | **Plate Name** | **Plate Cell** | **Case/Control** | **Run ID** | **Barcode No** | **Status** |
 | --- | --- | --- | --- | --- | --- | --- |
-| 50890-3 | case1 | A01 | 1 | 291 | IonXpress\_001 | Pass |
-| 50930-3 | case1 | A02 | 1 | 327 | IonXpress\_002 | Pass |
-| 50201-3 | case1 | A03 | 1 | 18 | IonXpress\_003 | Pass |
+| 50890-3 | case1 | A01 | 1 | 291 | IonXpress_001 | Pass |
+| 50930-3 | case1 | A02 | 1 | 327 | IonXpress_002 | Pass |
+| 50201-3 | case1 | A03 | 1 | 18 | IonXpress_003 | Pass |
 
 Here is that same file after exporting it as a CSV from excel:
 
 ID ,Plate Name,Plate Cell ,Case/Control ,ROT ID ,Barcode No,Status
 
-50890-3,Case1,A01,1,291,IonXpress\_001,Pass
+50890-3,Case1,A01,1,291,IonXpress_001,Pass
 
-50930-3,Case1,A02,1,327,IonXpress\_002,Pass
+50930-3,Case1,A02,1,327,IonXpress_002,Pass
 
-50201-3,Case1,A03,1,18,IonXpress\_003,Pass
+50201-3,Case1,A03,1,18,IonXpress_003,Pass
 
 This is the format of the input to _start\_Push.py_. If no barcodes are provided, then the script will adapt accordingly.
 
@@ -38,9 +38,8 @@ This is the format of the input to _start\_Push.py_. If no barcodes are provided
 ###**Push the Files:**
 **Step 1:** Run _start\_Push.py_ giving the new server IP address, the destination path where the files should be placed on the new server, the CSV, and the log file. _start\_Push.py_ will run all of the next steps 
 
-	USAGE: bash start_Push.sh <ionadmin@ipaddress> </destination/path> <projectFile.csv> <push_results.csv>
-
-	Example: bash start_Push.sh   ionadmin@192.168.200.131   	/mnt/Despina/projects/Einstein   Einstein_Runs.csv   Einstein_Runs_Push_Results.csv
+    USAGE: bash start_Push.sh <ionadmin@ipaddress> </destination/path> <projectFile.csv> <push_results.csv>
+    Example: bash start_Push.sh  ionadmin@192.168.200.131  /mnt/Despina/projects/Einstein  Einstein_Runs.csv  Einstein_Runs_Push_Results.csv
 
 **Step 2:** Parse the input file line by line and will store the info of each column separated by a comma. _start\_Push.sh _will then call push_Data.sh for each line of the CSV to actually transfer the files.
 
@@ -114,5 +113,5 @@ Note the .W at the end of the scp command. If you do not append the .W to the en
 **Step 3:** Login to the remote server and append your copied public ssh-key to that server's authorized\_keys file:
 
 	ssh username@ip_address
-	cat   ~/.ssh/id_dsa.pub.W   >>   ~/.ssh/authorized\_keys
-	rm   ~/.ssh/id\_dsa.pub.W
+	cat   ~/.ssh/id_dsa.pub.W   >>   ~/.ssh/authorized_keys
+	rm   ~/.ssh/id_dsa.pub.W
