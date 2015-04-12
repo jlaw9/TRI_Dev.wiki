@@ -6,7 +6,9 @@ Jeff Law – jlaw@childhooddiseases.org - 11/22/2014
 Organize and de-convolute the important files output from a sequencing run by copying them to another server dedicated to analysis. Eventually the goal is to make a plugin to be part of the Torrent Suite (TS) software for running these scripts.
 
 ###**Script Overview** 
-The script [_start\_Push.py_](https://github.com/jlaw9/Scripts/blob/master/Push/start_Push.py) takes as input a CSV (Comma Separated Value file) which has all of the run or sample information necessary to push or copy sequencing files of a sample from a Torrent Suite sequencing PGM or Proton to a specific project/sample/run directory on another server. **Important note:** This is simply a push script meaning only files where the script is located and run can be copied to another location.   **Script location** : On Bonnie's PGMs and on pluto and mercury, the push scripts are found in the directory _~/jeff/Push\_Data_.
+The script [_start\_Push.py_](https://github.com/jlaw9/Scripts/blob/master/Push/start_Push.py) takes as input a CSV (Comma Separated Value file) which has all of the run or sample information necessary to push or copy sequencing files of a sample from a Torrent Suite sequencing PGM or Proton to a specific project/sample/run directory on another server. 
+**Important note:** This is simply a push script meaning only files where the script is located and run can be copied to another location.   
+**Script location** : On Bonnie's PGMs and on pluto and mercury, the push scripts are found in the directory _~/jeff/Push\_Data_.
 
 Here is an example excel document from the Wales project used to push the data from the Yale PGM to TRI's triton:
 
