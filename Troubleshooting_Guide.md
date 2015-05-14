@@ -10,7 +10,7 @@ The hope is that if the problem repeats itself, we can easily fix the problem th
 
 1. Try rebooting the TS server
 
-1. If the PGM is giving the following errors, then check out [this email thread] and the commands Bernard ran
+1. If the PGM is giving the following errors:
 - "No connectivity to Torrent server"
 - "No connectivity to FTP server"
 - "Cannot connect to FTP server due to invalid ip address"
