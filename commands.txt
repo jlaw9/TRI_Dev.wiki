@@ -1,0 +1,115 @@
+ntpq -p
+uptime
+sudo service apache2 status
+sudo service apache2 restart
+sudo service apache2 status
+sudo service celeryd status
+sudo apt-get install -f
+sudo service celeryd restart
+sudo service celerybeat restart
+sudo service gridengine-exec restart
+sudo service gridengine-master restart
+sudo service gridengine-exec restart
+sudo service gridengine-master stop
+sudo service gridengine-exec stop
+ps aux|grep grid
+sudo kill 3450
+ps aux|grep grid
+ps aux|grep ion
+sudo service vsftpd status
+cd /results/
+ll
+cd ROTHBERG/
+ls
+ls -ltr
+date
+cd
+sudo service gridengine-master restart
+qstat -f
+qstat -f -u www-data
+qdel -f -u www-data
+qstat -f
+sudo service gridengine-exec restart
+qstat -f
+sudo service ionJobServer restart
+sudo service ionPlugin restart
+sudo service ionCrawler restart
+sudo service postgresql-8.4 status
+cd /var/log/ion
+ls -lsa
+ls -ltr
+tail jobserver.log 
+ls -lsa
+ls -ltr
+ion_versionCheck.py 
+pwd
+ll
+ls -ltr
+tail crawl.log
+sudo service postgresql-8.4 restart
+sudo service postgresql-8.4 stop
+sudo service postgresql-8.4 start
+sudo service ionJobServer restart
+sudo service ionPlugin restart
+tail crawl.log
+sudo service ionCrawler restart
+tail crawl.log
+ls -ltr
+tail jobserver.log 
+qstat -f
+exit
+ls
+history
+ls
+home
+cd *ROT-511-*
+ls
+vim version.txt 
+c plugin_out/
+c coverageAnalysis_out.963/
+v results.json 
+v drmaa_stdout.txt
+b
+cd *ROT-510-*
+ls
+v primary.key 
+vim raw_peak_signal 
+c ../*ROT-511*
+v primary.key 
+B
+v primary.key 
+B
+v raw_peak_signal 
+B
+history
+Q
+sudo service dhcp3-server status
+sudo service dhcp3-server restart
+dmesg
+mount
+uptime
+ifconfig
+clear
+ping 192.168.201.10
+cd /results/
+ll
+cd ROTHBERG/
+ls -ltr
+date
+cd
+ls -lsa
+ls -ltr
+df -h
+ion_versionCheck.py 
+cd /etc/apache2/
+cd /var/log/apache2/
+tail error.log
+ls
+c /mnt/
+ls
+ls /dev/
+df -h
+push
+tail -f access.log
+exit
+
