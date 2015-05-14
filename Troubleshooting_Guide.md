@@ -11,17 +11,17 @@ The hope is that if the problem repeats itself, we can easily fix the problem th
 1. Try rebooting the TS server
 
 1. If the PGM is giving the following errors:
-- "No connectivity to Torrent server"
-- "No connectivity to FTP server"
-- "Cannot connect to FTP server due to invalid ip address"
+	- "No connectivity to Torrent server"
+	- "No connectivity to FTP server"
+	- "Cannot connect to FTP server due to invalid ip address"
 
-Bernard said: "I logged into the server and found that webserver, gridengine, celeryd services were not running. 
-Started them up.  Not sure why they would not start with a reboot.  Who is your field service contact?
-The dhcp service was also not running on the Torrent Server, and the PGM did not get assigned an IP address as a result."
+	Bernard said: "I logged into the server and found that webserver, gridengine, celeryd services were not running. 
+	Started them up.  Not sure why they would not start with a reboot.  Who is your field service contact?
+	The dhcp service was also not running on the Torrent Server, and the PGM did not get assigned an IP address as a result."
 
-Below is the history of commands Bernard ran. I didnt have time to figure out what each one does, but Im sure you can!
+	Below is the history of commands Bernard ran. I didnt have time to figure out what each one does, but Im sure you can!
 
-[Command history](commands.txt)
+	[Command history](commands.txt)
 
 ## How to mount an external USB or hard drive
 
