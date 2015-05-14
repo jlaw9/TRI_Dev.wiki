@@ -21,7 +21,7 @@ The dhcp service was also not running on the Torrent Server, and the PGM did not
 
 Below is the history of commands Bernard ran. I didnt have time to figure out what each one does, but Im sure you can!
 
-[Command history](commands.txt)
+[Command history](commands.markdown)
 
 ## How to mount an external USB or hard drive
 
