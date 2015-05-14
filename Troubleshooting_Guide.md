@@ -1,8 +1,27 @@
-PGM Troubleshooting Guide
+Proton / PGM Troubleshooting Guide
 ========================
 
 This guide is an attempt to document the problems we ran into on the PGM and the steps we used to fix them. 
 The hope is that if the problem repeats itself, we can easily fix the problem the second time.
+
+## Troubleshooting a loss of connection between the PGM and the Proton
+
+1. Ensure the two are on the same software version.
+
+1. Try rebooting the TS server
+
+1. If the PGM is giving the following errors, then check out [this email thread] and the commands Bernard ran
+- "No connectivity to Torrent server"
+- "No connectivity to FTP server"
+- "Cannot connect to FTP server due to invalid ip address"
+
+Bernard said: "I logged into the server and found that webserver, gridengine, celeryd services were not running. 
+Started them up.  Not sure why they would not start with a reboot.  Who is your field service contact?
+The dhcp service was also not running on the Torrent Server, and the PGM did not get assigned an IP address as a result."
+
+Below is the history of commands Bernard ran. I didnt have time to figure out what each one does, but Im sure you can!
+
+[Command history](notes/commands.md)
 
 ## How to mount an external USB or hard drive
 
