@@ -1,8 +1,10 @@
-**Determining Covered and Target Bases Ratio in Design BED file**
+Determining Covered and Target Bases Ratio in Design BED file
+=============================================================
 
 Özlem Yilmaz – 08/25/14 – oyilmaz@childhooddiseases.org
 
-**Goal:** In an ideal scenario, a single Amplicon in design BED file
+##Goal
+In an ideal scenario, a single Amplicon in design BED file
 will cover an exon. However, in some instances multiple Amplicons need
 to be defined to cover the coding region of the exon. In these cases,
 one needs to account for the bases falling outside of the coding region
@@ -10,7 +12,7 @@ since these bases will not be the target for germline/somatic variant
 detection. Also, the number of covered bases may not be identical to the
 target bases so one can determine the ratio of the two metrics.
 
-![](media/image1.png)
+![](media/dctb1.png)
 
 ***Step 1:*** Download “refFlat.txt.gz” file from UCSC site;
 <http://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/>
@@ -28,7 +30,7 @@ position, no of exons, exon start position, exon end position.
 start and end position of each coding exon;
 <http://genome.ucsc.edu/cgi-bin/hgTables?command=start>
 
-![](media/image2.png)
+![](media/dctb2.png)
 
 Please note that although build 38 is available for human genome
 assembly, version 37 was selected above to match our aligned BAM files.
@@ -36,12 +38,12 @@ assembly, version 37 was selected above to match our aligned BAM files.
 ***Step 3:*** Click “get output” in Step 3 (after making the appropriate
 selections). Once the page refreshes, select “Coding exons”.
 
-![](media/image3.png)
+![](media/dctb3.png)
 
 ***Step 4:*** Once the page re-loads, copy the output to a local file
 created in a simple text editor.
 
-![](media/image4.png)
+![](media/dctb4.png)
 
 ***Step 5:*** Create subset BED file capturing single transcript from
 CDS BED file

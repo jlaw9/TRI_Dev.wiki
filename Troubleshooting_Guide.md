@@ -53,4 +53,4 @@ These are the steps I performed:
 
 You should now be able to see the archive points you just mounted on the TS Browser (Data -> Data Management)
 
-![](img/data_management.png)
+![](media/data_management.png)
