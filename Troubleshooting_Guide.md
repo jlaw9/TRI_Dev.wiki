@@ -4,7 +4,7 @@ Proton / PGM Troubleshooting Guide
 This guide is an attempt to document the problems we ran into on the PGM and the steps we used to fix them. 
 The hope is that if the problem repeats itself, we can easily fix the problem the second time.
 
-If you can't find a solution to your problem here, Ion Torrent has a [troubleshooting guide](http://mendel.iontorrent.com/ion-docs/Troubleshooting_5603767.html#Troubleshooting-Restartservices) which has been super helpful! Scroll down to the bottom and you'll see a bunch of other topics listed. 
+If you can't find a solution to your problem here, Ion Torrent has a [troubleshooting guide](http://mendel.iontorrent.com/ion-docs/Troubleshooting_5603767.html) which has been super helpful! Scroll down to the bottom and you'll see a bunch of other topics listed. 
 
 ## Troubleshooting a loss of connection between the PGM and the Proton
 
@@ -27,7 +27,9 @@ If you can't find a solution to your problem here, Ion Torrent has a [troublesho
 
 ## Plugins won't run
 
-After the PGM hit 100% full, the plugins would no longer run. I'm not sure why this is, but after I ssh'd into the pgm and ran `qstat -f`, I could see that the queue *plugin.q* had a state of E. Both of the available slots in *plugin.q* were in an error state so I couldn't submit anymore jobs to *plugin.q*! I ran `qstat -explain E` and it said that "queue plugin.q marked QERROR as result of job 5635's failure at host J2RL0R." I next ran `qdel 5636`, and then `qmod -c plugin.q` to clear the error state of *plugin.q* and it worked! I can now run plugins again! 
+After the PGM hit 100% full, the plugins would no longer run. I'm not sure why this is. I ssh'd into the pgm and checked to make sure the ionPlugin, ionCrawler and ionJobServer services were all running `sudo services /etc/init.d/ionPlugin status` (see the [troubleshooting guide](http://mendel.iontorrent.com/ion-docs/Troubleshooting_5603767.html#Troubleshooting-Processes)). I next checked the ionPlugin log file `vim /var/log/ion/ionPlugin.log` and saw an error saying "error: no suitable queues." Ah ha! Found the problem.
+
+So I ran `qstat -f`, I could see that the queue *plugin.q* had a state of E. Both of the available slots in *plugin.q* were in an error state so I couldn't submit anymore jobs to *plugin.q*! I ran `qstat -explain E` and it said that "queue plugin.q marked QERROR as result of job 5635's failure at host J2RL0R." I next ran `qdel 5636`, and then `qmod -c plugin.q` to clear the error state of *plugin.q* and it worked! I can now run plugins again! 
 
 ![](media/queues.png)
 
