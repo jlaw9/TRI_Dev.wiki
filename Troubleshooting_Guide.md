@@ -4,6 +4,8 @@ Proton / PGM Troubleshooting Guide
 This guide is an attempt to document the problems we ran into on the PGM and the steps we used to fix them. 
 The hope is that if the problem repeats itself, we can easily fix the problem the second time.
 
+If you can't find a solution to your problem here, Ion Torrent has a [troubleshooting guide](http://mendel.iontorrent.com/ion-docs/Troubleshooting_5603767.html#Troubleshooting-Restartservices) which has been super helpful! Scroll down to the bottom and you'll see a bunch of other topics listed. 
+
 ## Troubleshooting a loss of connection between the PGM and the Proton
 
 1. Ensure the two are on the same software version.
@@ -22,6 +24,15 @@ The hope is that if the problem repeats itself, we can easily fix the problem th
 	Below is the history of commands Bernard ran. I didnt have time to figure out what each one does, but Im sure you can!
 
 	[Command history](commands.txt)
+
+## Plugins won't run
+
+After the PGM hit 100% full, the plugins would no longer run. I'm not sure why this is, but after I ssh'd into the pgm and ran ```qstat -f```, I could see that the queue *plugin.q* had a state of E. Both of the available slots in *plugin.q* were in an error state so I couldn't submit anymore jobs to *plugin.q*! I ran ```qstat -explain E``` and it said that "queue plugin.q marked QERROR as result of job 5635's failure at host J2RL0R." I next ran ```qdel 5636```, and then ```qmod -c plugin.q``` to clear the error state of *plugin.q* and it worked! I can now run plugins again! 
+
+I used these sites to help me troubleshoot: 
+* http://www.softpanorama.org/HPC/Grid_engine/Troubleshooting/job_or_queue_reported_in_error_state.shtml
+* http://gridscheduler.sourceforge.net/howto/GridEngineHowto.html
+* http://gridscheduler.sourceforge.net/howto/troubleshooting.html
 
 ## How to mount an external USB or hard drive
 
