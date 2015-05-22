@@ -27,7 +27,9 @@ If you can't find a solution to your problem here, Ion Torrent has a [troublesho
 
 ## Plugins won't run
 
-After the PGM hit 100% full, the plugins would no longer run. I'm not sure why this is, but after I ssh'd into the pgm and ran ```qstat -f```, I could see that the queue *plugin.q* had a state of E. Both of the available slots in *plugin.q* were in an error state so I couldn't submit anymore jobs to *plugin.q*! I ran ```qstat -explain E``` and it said that "queue plugin.q marked QERROR as result of job 5635's failure at host J2RL0R." I next ran ```qdel 5636```, and then ```qmod -c plugin.q``` to clear the error state of *plugin.q* and it worked! I can now run plugins again! 
+After the PGM hit 100% full, the plugins would no longer run. I'm not sure why this is, but after I ssh'd into the pgm and ran `qstat -f`, I could see that the queue *plugin.q* had a state of E. Both of the available slots in *plugin.q* were in an error state so I couldn't submit anymore jobs to *plugin.q*! I ran `qstat -explain E` and it said that "queue plugin.q marked QERROR as result of job 5635's failure at host J2RL0R." I next ran `qdel 5636`, and then `qmod -c plugin.q` to clear the error state of *plugin.q* and it worked! I can now run plugins again! 
+
+![](media/queues.png)
 
 I used these sites to help me troubleshoot: 
 * http://www.softpanorama.org/HPC/Grid_engine/Troubleshooting/job_or_queue_reported_in_error_state.shtml
