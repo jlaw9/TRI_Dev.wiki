@@ -45,11 +45,11 @@ These are the steps I performed:
 
 1. Mount the Backup_02 archive 
 
-		sudo mount /dev/sdc /media/Backup_02
+		sudo mount /dev/sdb /media/Backup_02
 
 1. Mount the Backup_05 archive 
 
-		sudo mount /dev/sdc /media/Backup_05
+		sudo mount /dev/sdd /media/Backup_05
 
 You should now be able to see the archive points you just mounted on the TS Browser (Data -> Data Management)
 
