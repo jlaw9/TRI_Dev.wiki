@@ -41,11 +41,11 @@ These are the steps I performed:
 
 1. Mount the Backup_01 archive 
 
-		sudo mount /dev/sdc /media/Backup_01
+		sudo mount /dev/sdb /media/Backup_01
 
 1. Mount the Backup_02 archive 
 
-		sudo mount /dev/sdb /media/Backup_02
+		sudo mount /dev/sdc /media/Backup_02
 
 1. Mount the Backup_05 archive 
 
