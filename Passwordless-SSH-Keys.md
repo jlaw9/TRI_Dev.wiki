@@ -1,4 +1,4 @@
-Password-less SSH-KEYs
+Passwordless SSH-KEYs
 ======================
 
 SSH stands for Secure Shell. In order to connect from one server to another server over a network, authentication is required. Normally this authentication would be a password, but a one time ssh-key "password" can be generated on your machine and stored on the remote server to give you "password-less" authenticated access from your machine to the server. To generate and store this ssh-key, follow the steps below:
