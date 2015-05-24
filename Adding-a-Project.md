@@ -21,9 +21,9 @@ Adding a new Project
 
 1. Setup the project JSON file used when pushing a run with the correct paths to the bed files copied and created in steps 3 and 4. A list of the specific flags to edit are below.
 
-- "beg_bed"
-- "end_bed"
-- "project_bed"
-- "qc_merged_bed"
-- "qc_unmerged_bed"
-- "tvc_json"
+	- "beg_bed"
+	- "end_bed"
+	- "project_bed"
+	- "qc_merged_bed"
+	- "qc_unmerged_bed"
+	- "tvc_json"
