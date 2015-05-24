@@ -19,4 +19,11 @@ Adding a new Project
 		$ ~/TRI_Dev/New_Project/getAmpliconLoci.pl  WG_IAD71798.20150311.designed.bed  10  0 > K08_startLoci.bed 
 		$ ~/TRI_Dev/New_Project/getAmpliconLoci.pl  WG_IAD71798.20150311.designed.bed  10  1 > K08_endLoci.bed 
 
-1. Setup the project JSON file with the correct paths, JSON files, etc. 
+1. Setup the project JSON file used when pushing a run with the correct paths to the bed files copied and created in steps 3 and 4. A list of the specific flags to edit are below.
+
+- "beg_bed"
+- "end_bed"
+- "project_bed"
+- "qc_merged_bed"
+- "qc_unmerged_bed"
+- "tvc_json"
