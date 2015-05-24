@@ -1,7 +1,7 @@
 Setting up the Server
 =====================
 
-Jeff Law - jlaw@childhooddiseases.org
+Jeff Law - jlaw@childhooddiseases.org - 05/23/2015
 
 ## Cron Jobs
 Cron jobs are jobs that are run at a specific time, day, week, or month automatically by the server. We use cron to automatically run the QC scripts on new samples/runs that are pushed to the analysis server. You should already have the [QC scripts](https://github.com/jlaw9/TRI_Scripts/blob/master/QC) running along with the [tri_driver.py](https://github.com/jlaw9/TRI_Scripts/blob/master/Driver/tri_driver.py) before setting up this cron job.
