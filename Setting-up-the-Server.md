@@ -20,39 +20,39 @@ I used [this site](http://www.howtogeek.com/51819/how-to-setup-email-alerts-on-l
 
 To install the ssmtp (Simple S.M.T.P) package, use the following command:
 
-```sudo aptitude install ssmtp```
+	sudo aptitude install ssmtp
 
 Then edit the configuration file:
 
-```sudo vim /etc/ssmtp/ssmtp.conf```
+	sudo vim /etc/ssmtp/ssmtp.conf
 
 Adjust and add as necessary the  following parameters:
 
-```root=username@gmail.com```
+	root=username@gmail.com
 
 Change it from postmaster to the machines admin’s Email.
 
-```mailhub=smtp.gmail.com:587```
+	mailhub=smtp.gmail.com:587
 
 Your mail server in our case this is Gmail so we have to specify the port as 587, for regular SMTP servers this is usually not necessary.
 
-```hostname=username@gmail.com```
+	hostname=username@gmail.com
 
 Usually the name of the machine is automatically filled by the package setup, if the machine has a mailbox this should be fine, but if it doesn’t or the name is not the same as the mailbox adjust accordingly.
 
-```UseSTARTTLS=YES```
+	UseSTARTTLS=YES
 
 Enable TLS for secure session communication.
 
-```AuthUser=username```
+	AuthUser=username
 
 The username of the sending mailbox.
 
-```AuthPass=password```
+	AuthPass=password
 
 The password of the sending mailbox..
 
-```FromLineOverride=yes```
+	FromLineOverride=yes
 
 Sends the hostname instead of root[root@hostname.FQDN].
 
@@ -61,4 +61,4 @@ And you're done!
 *Confirming setup*
 Lets test that our ssmtp setup was correct by sending an Email:
 
-`echo "Test message from Linux server using ssmtp" | ssmtp -vvv your-email@some-domain.com`
+	echo "Test message from Linux server using ssmtp" | ssmtp -vvv your-email@some-domain.com
