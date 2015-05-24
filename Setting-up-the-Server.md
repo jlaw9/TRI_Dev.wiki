@@ -18,6 +18,8 @@ This will set the script tri_driver.py to be run every day at 19:00 or 7:00pm. O
 ## Automated Emails
 I set up the QC_sample.py to send an email with the generated QC excel file attached to the list of email addresses in the sample JSON file. I installed and setup [ssmtp](http://www.howtogeek.com/51819/how-to-setup-email-alerts-on-linux-using-gmail) to send emails, and uuencode to attach the excel file (see [line 253](https://github.com/jlaw9/TRI_Scripts/blob/master/QC/QC_sample.py#L253) of QC_sample.py)
 
+**Install / Setup ssmtp**
+
 To install the ssmtp (Simple S.M.T.P) package, use the following command:
 
 	sudo aptitude install ssmtp
@@ -64,6 +66,8 @@ Lets test that our ssmtp setup was correct by sending an Email:
 
 	echo "Test message from Linux server using ssmtp" | ssmtp -vvv your-email@some-domain.com
 
+
+**Install uuencode**
 
 To install uuencode, type the following command:
 
