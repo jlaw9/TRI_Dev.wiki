@@ -16,7 +16,7 @@ To setup the cron job, open the cron file in a text editor `sudo vim /etc/cronta
 This will set the script tri_driver.py to be run every day at 19:00 or 7:00pm. Other options can be added to tri_driver.py as the user pleases. For more information about cron, start [here](http://www.unixgeeks.org/security/newbie/unix/cron-1.html). If you have automated emails setup, you should receive an email from the server with the output of tri_driver.py
 
 ## Automated Emails
-I set up the QC_sample.py to send an email to the list of email addresses in the sample JSON file with the generated QC excel file attached after finishing. I installed and setup [ssmtp](http://www.howtogeek.com/51819/how-to-setup-email-alerts-on-linux-using-gmail) to send emails, and uuencode to attach the excel file (see [line 253](https://github.com/jlaw9/TRI_Scripts/blob/master/QC/QC_sample.py#L253) of QC_sample.py)
+I set up the QC_sample.py to send an email with the generated QC excel file attached to the list of email addresses in the sample JSON file. I installed and setup [ssmtp](http://www.howtogeek.com/51819/how-to-setup-email-alerts-on-linux-using-gmail) to send emails, and uuencode to attach the excel file (see [line 253](https://github.com/jlaw9/TRI_Scripts/blob/master/QC/QC_sample.py#L253) of QC_sample.py)
 
 To install the ssmtp (Simple S.M.T.P) package, use the following command:
 
