@@ -58,7 +58,8 @@ Sends the hostname instead of root[root@hostname.FQDN].
 
 And you're done!
 
-*Confirming setup*
+**Confirming setup**
+
 Lets test that our ssmtp setup was correct by sending an Email:
 
 	echo "Test message from Linux server using ssmtp" | ssmtp -vvv your-email@some-domain.com
