@@ -1,25 +1,3 @@
-###[Overview](https://github.com/jlaw9/TRI_Scripts/wiki/Home)
-* [Automated Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/Automated-Pipeline)
-* [Bioinformatics Glossary](https://github.com/jlaw9/TRI_Scripts/wiki/Bioinformatics_Glossary)
-
-### QC Protocols 
-* [1.0 Bioinformatics Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/1.0-Bioinformatics-Pipeline)
-* [1.1 Organize Sequencing Files](1.1-Organize-Sequencing-Files)
-* [1.2 TVC/Coverage](1.2-TVC-Coverage)
-* [1.3 QC Run](1.3-QC-Run)
-* [1.4 Compare Runs](1.4-Compare-Runs)
-* [1.5 Merge Runs](1.5-Merge-Runs)
-
-### Data Analysis
-* [2.1.1 Analyze Germline Variants](2.1.1-Analyze-Germline-Variants)
-* [2.1.2 Analyze Somatic Variants](2.1.2-Analyze-Somatic-Variants)
-
-###[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#qcruntransfer-ion-torrent-plugin)
-* [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#installing-the-plugin)
-* [Running the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#running-the-plugin)
-* [Understanding the Output](https://github.com/jlaw9/QCRunTransfer/wiki/Home#understanding-the-output)
-* [Troubleshoot Errors](https://github.com/jlaw9/QCRunTransfer/wiki/Home#troubleshoot-errors)
-
 ###[TRI Dev](https://github.com/jlaw9/TRI_Dev/wiki)
 * [Adding a Project](https://github.com/jlaw9/TRI_Dev/wiki/Adding-a-Project)
 * [Target and Covered Bases](https://github.com/jlaw9/TRI_Dev/wiki/Determining-Coverage-and-Target-Bases-Ratio-in-BED)
@@ -33,3 +11,26 @@
 	* [Loss of Connection](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#troubleshooting-a-loss-of-connection-between-the-pgm-and-the-proton)
 	* [Plugins Wont Run](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#plugins-wont-run)
 	* [Mount External Drive](https://github.com/jlaw9/TRI_Dev/wiki/Troubleshooting-Guide#how-to-mount-an-external-usb-or-hard-drive)
+
+###[Overview](https://github.com/jlaw9/TRI_Scripts/wiki/Home)
+* [Automated Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/Automated-Pipeline)
+* [Bioinformatics Glossary](https://github.com/jlaw9/TRI_Scripts/wiki/Bioinformatics_Glossary)
+
+### QC Protocols 
+* [1.0 Bioinformatics Pipeline](https://github.com/jlaw9/TRI_Scripts/wiki/1.0-Bioinformatics-Pipeline)
+* [1.1 Organize Sequencing Files](https://github.com/jlaw9/TRI_Scripts/wiki/1.1-Organize-Sequencing-Files)
+* [1.2 TVC/Coverage](https://github.com/jlaw9/TRI_Scripts/wiki/1.2-TVC-Coverage)
+* [1.3 QC Run](https://github.com/jlaw9/TRI_Scripts/wiki/1.3-QC-Run)
+* [1.4 Compare Runs](https://github.com/jlaw9/TRI_Scripts/wiki/1.4-Compare-Runs)
+* [1.5 Merge Runs](https://github.com/jlaw9/TRI_Scripts/wiki/1.5-Merge-Runs)
+
+### Data Analysis
+* [2.1.1 Analyze Germline Variants](https://github.com/jlaw9/TRI_Scripts/wiki/2.1.1-Analyze-Germline-Variants)
+* [2.1.2 Analyze Somatic Variants](https://github.com/jlaw9/TRI_Scripts/wiki/2.1.2-Analyze-Somatic-Variants)
+
+###[QCRunTransfer Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#qcruntransfer-ion-torrent-plugin)
+* [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#installing-the-plugin)
+* [Running the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#running-the-plugin)
+* [Understanding the Output](https://github.com/jlaw9/QCRunTransfer/wiki/Home#understanding-the-output)
+* [Troubleshoot Errors](https://github.com/jlaw9/QCRunTransfer/wiki/Home#troubleshoot-errors)
+
