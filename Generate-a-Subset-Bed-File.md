@@ -24,7 +24,7 @@ IL7R and KAT6A)
 Memorial: 
 
 
-Step 1: Uploaded the 718 gene list to UCSC table browser  
+Step 1: Uploaded the 718 gene list to UCSC table browser by pasting the "chr  start_pos  end_pos" of each gene in the "defined regions" option of the **region** section
 
 Step 2: Selected “whole gene” from BED output.  Generated BED file capturing all transcripts for the 718 genes. Copied BED file to Triton: 
 
