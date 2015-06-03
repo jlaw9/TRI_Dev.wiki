@@ -18,8 +18,8 @@ Ion Reporter
 
                1. supposedly the --authToken option allows you to not have to type in a password, but the Token I got from the settings cog wheel in the top right of the IR webpage did not work for me... not sure why
           1. You can also create a CSV and use it to push all of your samples. You only need to enter the passowrd once! You need the following files:
-               * [irconfig.properties]() 
-               * [SEGA_runs_example.csv]()
+               * [irconfig.properties](https://github.com/jlaw9/TRI_Dev/wiki/media/irconfig.properties) 
+               * A CSV containing: sample_name,path/to/bam,gender. (example: [SEGA_runs_example.csv](https://github.com/jlaw9/TRI_Dev/wiki/media/SEGA_runs_example.csv))
           1. You should see your uploaded sample in the "Samples" tab
 
 
