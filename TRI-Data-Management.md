@@ -10,7 +10,8 @@ Free up space on TRI servers by deleting the individual runs
 of samples for which the merged bam file has 1) completed variant
 calling and 2) passed the coverage cutoffs.
 
-#Overview Once a sample has been sequenced, QC’d and merged, we
+## Overview 
+Once a sample has been sequenced, QC’d and merged, we
 usually have at least three copies of the sequencing data BAM files
 located on a couple of servers. Here are the locations:
 
