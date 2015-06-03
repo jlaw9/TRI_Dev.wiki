@@ -20,7 +20,7 @@ Ion Reporter
           1. You can also create a CSV and use it to push all of your samples. You only need to enter the passowrd once! You need the following files:
                * [irconfig.properties](https://github.com/jlaw9/TRI_Dev/wiki/media/irconfig.properties) 
                * A CSV containing: sample_name,path/to/bam,gender. (example: [SEGA_runs_example.csv](https://github.com/jlaw9/TRI_Dev/wiki/media/SEGA_runs_example.csv))
-          1. You should see your uploaded sample in the "Samples" tab
+          1. You should see your uploaded sample in the "Samples" tab of IR once they are done uploading
 
 
 ### Run the Tumor/Normal Comparison analysis
