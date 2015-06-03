@@ -30,7 +30,7 @@ Ion Reporter
 
 1. Click on the "Analyses" tab -> Launch
 2. I ran the "AmpliSeq Exome tumor-normal pair" v4.4
-3. select the tumor/normal bam files. Make sure the tumor bam is in the "Tumor" square and same for normal
+3. select the tumor/normal samples. Make sure the tumor bam is in the "Tumor" square and same for normal
 4. Click next
 5. Launch
 6. You're don!
