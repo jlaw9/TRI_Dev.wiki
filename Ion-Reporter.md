@@ -5,22 +5,25 @@ Ion Reporter
 
 1. Log into the IR server over a web browser
      1. type the IP address of the server into the browser
-          1. If you are not at TRI and don't have VPN access to the TRI network, you won't be able to access TRI servers.
+          * If you are not at TRI and don't have VPN access to the TRI network, you won't be able to access TRI servers.
      1. Log In
 1. Upload the samples to the analysis server using either 
-     1. the web interface 
-     1. [Ion Reporter Command Line Uploader](https://192.168.200.183/ionreporter/help/index.html#importData-standAlone) (CLU)
-          1. Download the CLU by clicking on the settings cog wheel in the top right of the IR webpage. 
-          1. Follow the instructions in the README to add it to your path and such.
-          1. Example call: 
+     * the web interface 
+     * [Ion Reporter Command Line Uploader](https://192.168.200.183/ionreporter/help/index.html#importData-standAlone) (CLU)
+          * Download the CLU by clicking on the settings cog wheel in the top right of the IR webpage. 
+          * Follow the instructions in the README to add it to your path and such.
+          * Example call: 
                
                     irucli.sh --serverAddress 192.168.200.183 --sn ZP_Tumor_Merged_03072015 --sp ZP_Tumor_Merged_03072015.bam --sg male --IRVersion IR44 --userName jlaw@childhooddiseases.org
 
-               1. supposedly the --authToken option allows you to not have to type in a password, but the Token I got from the settings cog wheel in the top right of the IR webpage did not work for me... not sure why
-          1. You can also create a CSV and use it to push all of your samples. You only need to enter the passowrd once! You need the following files:
+               * supposedly the --authToken option allows you to not have to type in a password, but the Token I got from the settings cog wheel in the top right of the IR webpage did not work for me... not sure why
+          * You can also create a CSV and use it to push all of your samples. You only need to enter the passowrd once! You need the following files:
                * [irconfig.properties](https://github.com/jlaw9/TRI_Dev/wiki/media/irconfig.properties) 
                * A CSV containing: sample_name,path/to/bam,gender. (example: [SEGA_runs_example.csv](https://github.com/jlaw9/TRI_Dev/wiki/media/SEGA_runs_example.csv))
-          1. You should see your uploaded sample in the "Samples" tab of IR once they are done uploading
+
+                    irucli.sh -s /absolute/path/to/csvfile.csv --customParametersFile irconfig.properties
+
+          * You should see your uploaded sample in the "Samples" tab of IR once they are done uploading
 
 
 ### Run the Tumor/Normal Comparison analysis
