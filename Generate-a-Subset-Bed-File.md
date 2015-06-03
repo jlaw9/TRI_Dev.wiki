@@ -28,16 +28,11 @@ Step 1: Uploaded the 718 gene list to UCSC table browser by pasting the "chr  st
 
 Step 2: Selected “whole gene” from BED output.  Generated BED file capturing all transcripts for the 718 genes. Copied BED file to Triton: 
 
-/rawdata/support_files/BED/718_ucsc_wholeGene.bed
+     /rawdata/support_files/BED/718_ucsc_wholeGene.bed
 
 Step 3: Using bedtools, intersected AmpliseqExome bed file with Step 2 output (check below path on Triton) 
 
-bedtools intersect -a AmpliSeqExome.20131001.designed.bed -b 718_ucsc_wholeGene.bed -u > AmpliSeqExome_PNET_subset.bed 
-
-
-
-/rawdata/support_files/BED/
-
+     bedtools intersect -a AmpliSeqExome.20131001.designed.bed -b 718_ucsc_wholeGene.bed -u > AmpliSeqExome_PNET_subset.bed 
 
 
 Above BED file is capturing all 718 genes, if we were to subset out only the 7 genes from Vogelstein paper from Ampliseq Exome BED file (see paper below):   
