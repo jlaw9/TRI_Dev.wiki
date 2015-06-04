@@ -25,7 +25,7 @@ Ion Reporter
 
           * You should see your uploaded sample in the "Samples" tab of IR once they are done uploading
 
-      > Careful when uploading merged bam files. Analyses that require TMAP (such as a Tumor/Normal pair analysis) will fail because the headers of the merged bam file are different. What you have to do for those cases is upload each run's bam file individually, and then define them all as the same sample.
+> Careful when uploading merged bam files. Analyses that require TMAP (such as a Tumor/Normal pair analysis) will fail because the headers of the merged bam file are different. What you have to do for those cases is upload each run's bam file individually, and then define them all as the same sample.
 
 
 ### Run the Tumor/Normal Comparison analysis
