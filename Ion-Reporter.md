@@ -21,7 +21,7 @@ Ion Reporter
                * [irconfig.properties](https://github.com/jlaw9/TRI_Dev/wiki/media/irconfig.properties) 
                * A CSV containing: sample_name,path/to/bam,gender. (example: [SEGA_runs_example.csv](https://github.com/jlaw9/TRI_Dev/wiki/media/SEGA_runs_example.csv))
 
-                    irucli.sh -s /absolute/path/to/csvfile.csv --customParametersFile irconfig.properties
+                    irucli.sh -s /absolute/path/to/csvfile.csv -c irconfig.properties
 
           * You should see your uploaded sample in the "Samples" tab of IR once they are done uploading
 
