@@ -92,20 +92,7 @@ selected marked as “Deleted” after 5-10 seconds.
 
 ### Delete Runs from the Analysis Server
 
-I wrote a quick bash script *[cleanup_sample.sh]()* that will delete the bam file of failed runs and/or individual runs of a merged file.
+I wrote a quick bash script `cleanup_sample.sh` that will delete the bam file of failed runs and/or individual runs of a merged file.
 
-**Use with caution!**
+See the [README](https://github.com/jlaw9/TRI_Dev/tree/master/Data_Management#data-management-scripts) for tips and instructions.
 
-I suggest opening the cleanup script in vim and commenting out all of the ```rm -r```.
-Then run the script to see which files will be deleted.
-After you have ensured you are deleting only the correct data, you can uncomment the ```rm -r``` command.
-
-Here are the two vim commands you can use:
-
-```vim
-# to comment:
-:%s/rm -r/#rm -r/g
-
-# to uncomment:
-:%s/#rm -r/rm -r/g
-```
