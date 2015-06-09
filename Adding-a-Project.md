@@ -1,5 +1,5 @@
-Adding a new Project
-====================
+Adding a new Project to a Proton or PGM
+=======================================
 
 1. Upload the bed file to the TS browser Data->Projects->"Create a New Project". The merged and unmerged versions of the bed file should be created automagically after you upload the file. They can be found at:
 
