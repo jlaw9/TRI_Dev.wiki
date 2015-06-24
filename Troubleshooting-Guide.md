@@ -23,7 +23,7 @@ If you can't find a solution to your problem here, Ion Torrent has a [troublesho
 
 	Below is the history of commands Bernard ran. I didnt have time to figure out what each one does, but Im sure you can!
 
-	[Command history](media/bernard_commands.txt)
+	[Command history](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Dev/media/bernard_commands.txt)
 
 ## Plugins won't run
 
