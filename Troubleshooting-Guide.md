@@ -6,7 +6,7 @@ The hope is that if the problem repeats itself, we can easily fix the problem th
 
 If you can't find a solution to your problem here, Ion Torrent has a [troubleshooting guide](http://mendel.iontorrent.com/ion-docs/Troubleshooting_5603767.html) which has been super helpful! Scroll down to the bottom and you'll see a bunch of other topics listed. 
 
-Also, for bioinformatics support from Ion Torrent, send an email to [ngs-amsupport@lifetech.com](mailto:ngs-amsupport@lifetech.com). Yang is usually the one who helps us. If Yang or someone at Ion is unable to help us, Bernard Puc [bernard.puc@lifetech.com](mailto:bernard.puc@lifetech.com) is also very helpful.
+Also, for bioinformatics support from Ion Torrent, send an email to [ngs-amsupport@lifetech.com](mailto:ngs-amsupport@lifetech.com). Yang is usually the one who helps us. If Yang or someone at Ion is unable to help us, Bernard Puc [bernard.puc@lifetech.com](mailto:bernard.puc@lifetech.com) is also familiar with our situation at TRI and Yale and is very helpful.
 
 ## Troubleshooting a loss of connection between the PGM and the Proton
 
