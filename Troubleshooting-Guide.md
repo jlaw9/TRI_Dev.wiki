@@ -6,6 +6,8 @@ The hope is that if the problem repeats itself, we can easily fix the problem th
 
 If you can't find a solution to your problem here, Ion Torrent has a [troubleshooting guide](http://mendel.iontorrent.com/ion-docs/Troubleshooting_5603767.html) which has been super helpful! Scroll down to the bottom and you'll see a bunch of other topics listed. 
 
+Also, for bioinformatics support from Ion Torrent, send an email to [[ngs-amsupport@lifetech.com]]. Yang is usually the one who helps us. If Yang or someone at Ion is unable to help us, Bernard Puc ([[bernard.puc@lifetech.com]]) is also very helpful.
+
 ## Troubleshooting a loss of connection between the PGM and the Proton
 
 1. Ensure the two are on the same software version.
@@ -24,6 +26,14 @@ If you can't find a solution to your problem here, Ion Torrent has a [troublesho
 	Below is the history of commands Bernard ran. I didnt have time to figure out what each one does, but Im sure you can!
 
 	[Command history](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Dev/media/bernard_commands.txt)
+
+## Data does not auto-archive or auto-delete
+
+Yang helped us to fix a problem where the data on our PGM was not auto-deleting or auto-archiving correctly. He also instructed me that data is not auto-deleted or auto-archived until both the "data age threshold" and the "disk full threshold" criteria are met. See more at Ion's [Data Management Guide](http://mendel.iontorrent.com/ion-docs/Data-Management-Configuration_30999055.html)
+
+Below is the history of commands Yang ran. I didnt have time to figure out what each one does, but Im sure you can!
+
+[Command history](https://raw.githubusercontent.com/wiki/jlaw9/TRI_Dev/media/yang_commands.txt)
 
 ## Plugins won't run
 
