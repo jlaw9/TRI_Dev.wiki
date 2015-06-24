@@ -5,6 +5,8 @@ Jeff Law – jlaw@childhooddiseases.org
 
 01/09/2014
 
+Ion has a very helpful [Data Management Guide](http://mendel.iontorrent.com/ion-docs/Data-Management-Configuration_30999055.html) if you need more information.
+
 ## Goal
 Free up space on TRI servers by deleting the individual runs
 of samples for which the merged bam file has 1) completed variant
