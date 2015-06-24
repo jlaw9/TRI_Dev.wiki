@@ -1,0 +1,120 @@
+ntpq -p
+ifconfig eth0
+ps ax | grep -P "\.py"
+qstat -u "*"
+ls
+Q
+df -h
+cd /var/log/ion
+ls -lsa
+cat tsconf.log 
+sudo service postgresql-8.4 status
+sudo service celeryd status
+sudo service celerybeat status
+sudo service ionPlugin status
+sudo service ionJobServer status
+ls -ltr
+tail -f celerybeat.log
+ls -ltr
+tail crawl.log
+ls -ltr
+tail -100 jobserver.log 
+qstat -f
+cd /results/analysis/output/Home/LungCancer_Biorepository_N287_T287_606/
+ls -ltr
+cat drmaa_stdout_block.txt 
+ls -ltr
+cd plugin_out/
+ll
+cd coverageAnalysis_out.1039/
+ll
+cat drmaa_stdout.txt
+cd ..
+ll
+cd ..
+cd /var/log/ion
+tail -f data_management.log
+ls -ltr
+tail django.log
+cd /var/spool/ion/
+ls
+ll
+less raidstatus.json 
+ls -ltr
+cd /var/log/ion
+ls -ltr
+tail -f crawl.log
+cd /results/ROTHBERG/R_2015_03_30_12_19_21_user_STA
+ll
+ls -lsa
+cd ..
+ls -ltr
+ls -l
+R_2015_03_30_12_19_21_user_STA
+cd -
+ls -lsa
+sudo rm -rf R_2015_03_30_12_19_21_user_STA
+cd ..
+sudo rm -rf R_2015_03_30_12_19_21_user_STA
+ll
+tail -f /var/log/ion/crawl.log
+cd /results/ROTHBERG/R_2013_09_18_11_47_06_user_ROT-129-Run083_Cases2_Controls2_D05_E04
+ll
+cd ..
+cd /var/log/ion
+tail -f -n1000 data_management.log
+sudo nano /opt/ion/iondb/settings.py
+sudo service apache2 restart
+sudo service celeryd restart
+tail -f /var/log/ion/data_management.log
+sudo service ionJobServer status
+onquistador
+sudo service ionJobServer status
+tail -f /var/log/ion/data_management.log
+tail -f /var/log/ion/data_management.log -n1000
+uptime
+qstat -f
+sudo service ionJobServer stop
+sudo service ionJobServer start
+sudo service ionJobServer status
+tail -f /var/log/ion/data_management.log -n1000
+sudo service ionPlugin restart
+tail -f /var/log/ion/data_management.log -n1000
+nano jobserver.log 
+nano ionPlugin.log
+tail ionPlugin.log
+tail -f -n1000 data_management.log
+last
+cd /var/log
+less syslog
+less syslog.1
+zcat syslog.2.gz |less
+zcat syslog.3.gz |less
+zcat syslog.4.gz |less
+zcat syslog.5.gz |less
+ls -ltr
+head messages
+head messages.1
+less messages.1 
+last
+exit
+df -h
+cd /results/
+ll
+cd 
+cd /results/
+ls -lsa
+cd dbase_backup/
+ll
+ls -ltr
+cd ..
+ls -lsa
+ll
+cd
+ls -lsa
+tail -n1000 -f /var/log/ion/data_management.log
+/opt/ion/iondb/rundb/data/dm_ctrl
+/opt/ion/iondb/rundb/data/dm_ctrl --list-all
+ion_versionCheck.py 
+/opt/ion/iondb/rundb/data/dm_ctrl --list-locks
+/opt/ion/iondb/rundb/data/dm_ctrl --list-all
