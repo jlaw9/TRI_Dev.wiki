@@ -10,7 +10,7 @@ To setup the cron job, open the cron file in a text editor `sudo vim /etc/cronta
 
 ```bash
 # min hr dom month dow user  command
-00  19   * * *   ionadmin    /path/to/tri_driver.py
+00  19   * * *   ionadmin    /path/to/tri_driver.py -e
 ```
 
 This will set the script tri_driver.py to be run every day at 19:00 or 7:00pm. Other options can be added to tri_driver.py as the user pleases. For more information about cron, start [here](http://www.unixgeeks.org/security/newbie/unix/cron-1.html). If you have automated emails setup, you should receive an email from the server with the output of tri_driver.py
