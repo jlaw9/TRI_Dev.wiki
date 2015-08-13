@@ -12,7 +12,7 @@ Adding a new Project to a Proton or PGM
 1. scp those files to your analysis server (you'll have to rename the merged and unmerged files)
 
 	1. The file convention we've used is /rawdata/support_files/BED/project/files.bed
-	1. With the TS 4.4 update, the partitioning will change, so either we create a symbolic link to "/results/support_files/BED" or just change our file convention
+	1. With the TS 4.4 update, the partitioning will change, so either we create a symbolic link to "/rawdata/support_files/BED" or just change our file convention
 
 1. Create the +-10 bed files used to get the "+10 % amplicon coverage" and "bp-10 % 30x amplicon coverage" using the script [getAmpliconLoci.pl](https://github.com/jlaw9/TRI_Dev/blob/master/New_Project/getAmpliconLoci.pl).
 
