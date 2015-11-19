@@ -1,4 +1,4 @@
-Creating a New TS Plugin
+How To Create a New TS Plugin
 ========================
 
 Torrent Suite (TS) Plugins can be created and/or modified without too much hassle. This page should get you started. This document assumes you already have experience [running plugins](https://github.com/jlaw9/QCRunTransfer/wiki#running-the-plugin) and experience on the command line. 
