@@ -18,15 +18,15 @@ When you submit a plugin to be run, the TS server takes the settings you specifi
 
 4. To see the plugin log, or the output of your plugin, click on the drop-down arrow on the far right side of the plugin of your screen (step 6 of Running the plugin shows it).
 
-*To edit the code*: 
+#### To Edit the Code 
 You can change the script that `launch.sh` calls from `driver.pl` to anything you want. If you plan to use this plugin on multiple machines, make sure to copy and update the code of each of them.
 
-*To edit the settings entered by the user from the TS browser*
+#### To edit the settings entered by the user from the TS browser
 The file `instance.html` is opened when the plugin is selected to run. To edit the settings specified by the user, edit the html starting on line 122. Whatever is stored as the `name=` variable of lines 127 - 137 will be stored as a bash environment variable (i.e., `name=foobar` would be PLUGINCONFIG_FOOBAR).
 
-*Accessing the output files*
+#### Accessing the output files
 The standart_output of whatever script you run can be accessed in the file `drama_stdout.txt` of the `plugin_out/Plugin.XXX` directory of the run you used to run the plugin (i.e., running QCRunTransfer on B_036 Run3, the output would be in: `Auto_user_Mercury-470-PNET_T036_Run3_E16_A_871_1702/plugin_out/QCRunTransfer_out.3793` on mercury (192.168.200.41). I believe the output is auto-deleted after a certain # of days, so a lot of the plugin output might not be there anymore).
 
 The plugin system also stores many other variables. I believe the file `startplugin.json` contains all of the settings set by the plugin, so you can use any of those. I had once found a plugin that prints out all of the bash variables set by the plugin to a file, but I can't remember what or where that plugin is now. 
 
-Good luck and Have fun!
+Good luck and Have fun! If you have any questions, you can contact me at jeffreynlaw@gmail.com.
