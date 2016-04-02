@@ -73,7 +73,7 @@ NOW FILTER BY AVAILABLE MUTATION PREDICTION INFORMATION
 #### Perform genetic burden analysis
 Specific details regarding genetic association analyses are available at the website http://varianttools.sourceforge.net/Association/HomePage. First, we will perform a Weighted Sum Statistic via Rank Test, which was published by Madsen and Browning in 2009 (http://varianttools.sourceforge.net/Association/WSS). This test weights each of the variants by their minor allele frequency, and then considers variants in aggregate to assign a statistic to each individual gene. We will implement this test as follows:
 * Check out the details of the test with the command `vtools show test WSSRankTest`.
-* You can perform an analysis with the following command:
+* You can perform this analysis with the following command:
     * `vtools associate rare_nonsyn_vars aff -m "WSSRankTest --name wss -p 5000" --group_by region_name --to_db wss -j8 > wss.txt` where rare_nonsyn_vars is the name of the table being usedd, and aff is the name of the phenotype column of interest. `-p 5000` indicates that there will be 5000 permutations performed on the data.
 
 ## References
