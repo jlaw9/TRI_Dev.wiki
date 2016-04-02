@@ -45,3 +45,4 @@
 * [ADHD Candidate Genes](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes)
 	* [Introduction](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes#introduction)
 	* [Materials and Methods](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes#materials-and-methods)
+		* [Performing a Gene Burden Analysis](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes#performing-a-gene-burden-analysis)
