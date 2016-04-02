@@ -12,31 +12,69 @@ The Introduction should be succinct, with no subheadings, and should present the
 ### Variant QC
 
 ### Performing a Gene Burden Analysis
-The weighted statistic rank sum test (Madsen and Browning, 2009) is a gene burden test that I used to identify genes with \ a significant number of rare variants associated with the ADHD cohort. I executed this analysis using the VariantTools software suite (http://varianttools.sourceforge.net/). This software was developed initially in 2012. There may be alternative techniques to this one, but I found this software to be quite user-friendly. Another choice that we may want to consider is PLINK/SEQ.
+The weighted statistic rank sum test (Madsen and Browning, 2009) is a gene burden test that I used to identify genes with \ a significant number of rare variants associated with the ADHD cohort. I executed this analysis using the Variant Tools software suite (http://varianttools.sourceforge.net/). This software was developed initially in 2012. There may be alternative techniques to this one, but I found this software to be quite user-friendly. Another choice that we may want to consider is PLINK/SEQ.
 
-#### VariantTools Installation
+#### Variant Tools Installation
 First, you need to correctly install VTools on your machine. Detailed instructions for installation can be found at http://varianttools.sourceforge.net/Main/Installation. I recommend installing the software as follows:
 * Download the source file using `wget https://sourceforge.net/projects/varianttools/files/2.7.0/variant_tools-2.7.0-src.tar.gz`. There may be a new version available than this one.
 * Unzip the file with `tar -xvzf variant_tools-2.7.0-src.tar.gz`
 * `cd` to that unzipped folder
 * Then type `sudo python3 setup.py install`
 
-This should install VariantTools successfully. You can check to see if it is working by typing `vtools` on the command line. This is the command that is used to run the software.
+This should install Variant Tools successfully. You can check to see if it is working by typing `vtools` on the command line. This is the command that is used to run the software.
 
-#### Load Variants into VariantTools SQL Database
-Next, I loaded all of my variants using the vtoo
+#### Load variants into project
+Once the software is installed, you need to add the variants to a locally managed SQLite database. This is one of the features I like most about Variant Tools, once you add the VCF files to the local database you know longer have to worry about managing those files separately from the database. Instructions for loading the variants into the local database can be found at http://varianttools.sourceforge.net/Vtools/Import. A brief summary is included here.
 
+Make sure that the variants that you have discovered are in VCF file format. VariantManager, the software I wrote for Germline Variant QC, is able to generate these VCF files using the `--output` option. Make sure that these VCF files are all in their own folder. You can then load them into the database as follows:
+* Initiate a new project in the current directory by executing `vtools init <PROJECT_NAME>`. This will create a local project that is to be stored in the directory in which you executed the command. You must be in this directory when executing vtools in order to interact with this project.
+* Execute `vtools show formats`. If not already updated, this will load some important data such as the hg19 database. It will then show you the variant file formats that can be used for the project.
+* Load the variants into the project by executing `vtools import vcfs/* --build hg19` where `vcfs/` is the folder that contains all of your VCF files.
+* In order to load the phenotypes of the samples into the database, see the following website: http://varianttools.sourceforge.net/Vtools/Phenotype
 
-First, I loaded the variants into a local database managed by VariantTools. There are instructions to install the software using pip, or installing it directly from source. If the pip installation doesn't work, I'd recommend performing a local installation and then adding its location to you path.
+If all the variants have been loaded, then continue on to variant annotation.
 
-Once the software is installed, you need to add the variants to your software.
+#### Load variant annotations
+You can now perform annotations of the variants and load them into your database, all using the Variant Tools software. Detailed information about this process can be found at http://varianttools.sourceforge.net/Annotation/HomePage. A brief summary is included here:
+* Look at all of the possible annotation databases using `vtools show annotations`.
+* For this project, we are primarily interested in databases that offer predictions of deleteriousness for each of our genetic variants. 
+* We can annotate our variants with this information using `vtools use dbNSFP`.
+* This will download the database and annotate the variants according to predicted deleteriousness. It will provide information such as SIFT scores, polyphen scores, MutationTaster scores, etc. It's quite a large file, so make sure there is enough space on your hard drive.
+* You can then annotate the variants for their mutation type, whether they be silent, nonsynonymous, or disruptive mutations. Variant Tools does this using ANNOVAR installed on your machine. You can easily perform this annotation using the command `vtools execute ANNOVAR  geneanno --annovar_path path/to/my/annovar`. More information about this is available at http://varianttools.sourceforge.net/Pipeline/Annovar.
 
-This test was performed using the VariantTools (v2.6.1) next-generation sequencing analysis toolkit and software application. Annotations were performed by the ANNOVAR annotate_variation.pl script (Version Date: 2014-07-14 03:13:01) using the hg19 reference genome. Results are shown in Table 1. Variants with greater than 10% missingness were removed from analyses.
+If you do not want to download the entire dbNSFP database, you can perform your own annotation of a VCF file using ANNOVAR to produce the deleterious, and then you can load that file into the project. Details for completing this can be found at http://varianttools.sourceforge.net/Annotation/New.
 
-P-values that meet a significance threshold of P= 0.05 / 26 genes = 0.0019 (As used by Madsen and Browning in their method paper) are highlighted in bold. The same test was employed using the Polyphen2 HDIV, Polyphen2 HVAR, and inverse SIFT scores as the weights rather than the rareness of a variant.
-Final Quality Control Steps
+You can check to make sure that your annotaitons have worked using the command `vtools show fields`. Check to make sure that the fields you want are available. You can quickly view some of the annotations using `vtools output variant chr pos ref alt mut_type region_name -l 20`. You can specify additional annotation fields of interest.
 
-Unique variants produced by our quality control pipeline were further filtered to produce our final variants that fell into our three observable classes: silent (S), missense (M), and disruptive (D). If more than 10% of genotypes were missing in either the cases or the controls, the variants were discarded. Only rare variants with an overall minor allele frequency of less than 1% were considered. This resulted in 661 total variants. 228 were discarded as UTR3, UTR5, upstream, ncRNA exonic, ncRNA exonic, non-frameshift deletions, non-frameshift insertions, and non-splice site intronic variants. 189 silent mutations, 234 missense mutations, and 10 disruptive mutations remained after all filtering.
+MORE INFO HERE
+
+#### Create variant subsets
+A group of variants is called a table. You can see the tables available in your project using the command `vtools show tables`. If you have been following this walkthrough exactly, then you will see only one table called `variant`, which is the master variant table. For this project, we want to look only at rare variants, or variants that occur at less than a 1% frequency. We also need to perform some further QC on the variants. Information for subsetting the variants in this way can be found at http://varianttools.sourceforge.net/Vtools/Update. The steps that needed to be taken are outlined as follows:
+* Generate the necessary statistics by executing the command `vtools update variant --from_stat 'total=#(GT)' 'num=#(alt)' 'hom=#(hom)' 'het=#(het)' 'missing=#(missing)'`
+* We can now work with these specific statistics. View some of them be executing `vtools output variant chr pos ref alt total missing -l 20`
+* Calculate the missingness percentage with the command `vtools update variant --set 'missingness=missing/(total+missing*1.0)'`
+
+Actually selecting a subset of variants and creating a new table is performed with the `select` option in vtools. Details about the `select` option can be found at http://varianttools.sourceforge.net/Vtools/Select. You can select the variants that are missing less than 10% of genotypes with the following commands:
+* `vtools select variant 'missingness < 0.1' -t missing_filtered 'variants with missingness less than 10%'
+* Check to make sure the new table exists using the `vtools show tables` command.
+
+We now want to filter our new variant table to only those variants with a allele frequency of less than 1% among all samples. We can create this metric as follows:
+* `vtools update missing_filtered --set "maf=maf()"`
+* Check the new field with `vtools output missing_filtered chr pos maf`
+* `vtools select missing_filtered 'maf < 0.01' -t rare_variants 'variants with maf less than 1%'`
+* Check that the table was properly created using the command `vtools show tables`
+
+Let's filter the dataset one step closer to our final data set. We want to filter them to only those that occur in exonic regions within genes as nonsynonymous variants. This is done using the following commands:
+* `vtools select rare_variants "mut_type = 'nonsynonymous SNV' OR mut_type='stopgain' or mut_type='stoploss' OR mut_type='frameshift deletion' OR mut_type='frameshift insertion'" -t rare_nonsyn_vars 'All rare, nonsynonymous mutations'`
+* Check that your table was created properly with `vtools show tables`.
+
+NOW FILTER BY AVAILABLE MUTATION PREDICTION INFORMATION
+
+#### Perform genetic burden analysis
+Specific details regarding genetic association analyses are available at the website http://varianttools.sourceforge.net/Association/HomePage. First, we will perform a Weighted Sum Statistic via Rank Test, which was published by Madsen and Browning in 2009 (http://varianttools.sourceforge.net/Association/WSS). This test weights each of the variants by their minor allele frequency, and then considers variants in aggregate to assign a statistic to each individual gene. We will implement this test as follows:
+* Check out the details of the test with the command `vtools show test WSSRankTest`.
+* You can perform an analysis with the following command:
+    * `vtools associate rare_nonsyn_vars aff -m "WSSRankTest --name wss -p 5000" --group_by region_name --to_db wss -j8 > wss.txt` where rare_nonsyn_vars is the name of the table being usedd, and aff is the name of the phenotype column of interest. `-p 5000` indicates that there will be 5000 permutations performed on the data.
 
 ## References
 1. Faraone SV, Perlis RH, Doyle AE, Smoller JW, Goralnick JJ, Holm- gren MA, Sklar P: Molecular genetics of attention-deficit/hyper- activity disorder. Biol Psychiatry 2005; 57:1313–1323
