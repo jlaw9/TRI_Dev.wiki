@@ -42,4 +42,6 @@
 
 ###[Germline Variant QC and ADHD Candidate Genes - Matt Durrant](https://github.com/jlaw9/TRI_Dev/wiki/Germline-Variant-QC-and-ADHD-Candidate-Genes)
 * [Germline Variant QC](https://github.com/jlaw9/TRI_Dev/wiki/Germline-Variant-QC)
+	* [Introduction](https://github.com/jlaw9/TRI_Dev/wiki/Germline-Variant-QC#introduction)
 * [ADHD Candidate Genes](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes)
+	* 
