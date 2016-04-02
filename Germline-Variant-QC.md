@@ -1,1 +1,1 @@
-Here is the QC pipeline
+![](https://github.com/jlaw9/TRI_Dev/blob/master/variantmanager/germline_variant_qc_pipeline.png)
