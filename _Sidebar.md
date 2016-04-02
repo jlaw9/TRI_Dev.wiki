@@ -44,3 +44,4 @@
 * [Germline Variant QC](https://github.com/jlaw9/TRI_Dev/wiki/Germline-Variant-QC)
 * [ADHD Candidate Genes](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes)
 	* [Introduction](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes#introduction)
+	* [Materials and Methods](https://github.com/jlaw9/TRI_Dev/wiki/ADHD-Candidate-Genes#materials-and-methods)
