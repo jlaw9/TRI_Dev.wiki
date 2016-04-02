@@ -40,7 +40,7 @@
 * [Understanding the Output](https://github.com/jlaw9/QCRunTransfer/wiki/Home#understanding-the-output)
 * [Troubleshoot Errors](https://github.com/jlaw9/QCRunTransfer/wiki/Home#troubleshoot-errors)
 
-###[Germline Variant QC and ADHD Candidate Genes - Matt Durrant](https://github.com/jlaw9/QCRunTransfer/wiki/Germline-Variant-QC-and-ADHD-Candidate-Genes)
+###[Germline Variant QC and ADHD Candidate Genes - Matt Durrant](https://github.com/jlaw9/TRI_Dev/wiki/Germline-Variant-QC-and-ADHD-Candidate-Genes)
 * [Installing the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#installing-the-plugin)
 * [Running the Plugin](https://github.com/jlaw9/QCRunTransfer/wiki/Home#running-the-plugin)
 * [Understanding the Output](https://github.com/jlaw9/QCRunTransfer/wiki/Home#understanding-the-output)
