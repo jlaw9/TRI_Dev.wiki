@@ -14,6 +14,7 @@ The Introduction should be succinct, with no subheadings, and should present the
 ### Performing a Gene Burden Analysis
 The weighted statistic rank sum test (Madsen and Browning, 2009) is a gene burden test that I used to identify genes with \ a significant number of rare variants associated with the ADHD cohort. I executed this analysis using the VariantTools software suite (http://varianttools.sourceforge.net/). This software was developed initially in 2012. There may be alternative techniques to this one, but I found this software to be quite user-friendly. Another choice that we may want to consider is PLINK/SEQ.
 
+#### VariantTools Installation
 First, you need to correctly install VTools on your machine. Detailed instructions for installation can be found at http://varianttools.sourceforge.net/Main/Installation. I recommend installing the software as follows:
 * Download the source file using `wget https://sourceforge.net/projects/varianttools/files/2.7.0/variant_tools-2.7.0-src.tar.gz`. There may be a new version available than this one.
 * Unzip the file with `tar -xvzf variant_tools-2.7.0-src.tar.gz`
@@ -22,6 +23,7 @@ First, you need to correctly install VTools on your machine. Detailed instructio
 
 This should install VariantTools successfully. You can check to see if it is working by typing `vtools` on the command line. This is the command that is used to run the software.
 
+#### Load Variants into VariantTools SQL Database
 Next, I loaded all of my variants using the vtoo
 
 
