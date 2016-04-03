@@ -39,7 +39,7 @@ You can now perform annotations of the variants and load them into your database
 * Look at all of the possible annotation databases using `vtools show annotations`.
 * For this project, we are primarily interested in databases that offer predictions of deleteriousness for each of our genetic variants. 
 * We can annotate our variants with this information using `vtools use dbNSFP`.
-* This will download the database and annotate the variants according to predicted deleteriousness. It will provide information such as SIFT scores, polyphen scores, MutationTaster scores, etc. It's quite a large file, so make sure there is enough space on your hard drive.
+* This will download the database and annotate the variants according to predicted deleteriousness. It will provide information such as SIFT scores, polyphen scores, MutationTaster scores, etc. It's quite a large file, so make sure there is enough space on your hard drive. You can view all of that fields by typing `vtools show fields`.
 * You can then annotate the variants for their mutation type, whether they be silent, nonsynonymous, or disruptive mutations. Variant Tools does this using ANNOVAR installed on your machine. You can easily perform this annotation using the command `vtools execute ANNOVAR  geneanno --annovar_path path/to/my/annovar`. More information about this is available at http://varianttools.sourceforge.net/Pipeline/Annovar.
 
 If you do not want to download the entire dbNSFP database, you can perform your own annotation of a VCF file using ANNOVAR to produce the deleterious, and then you can load that file into the project. Details for completing this can be found at http://varianttools.sourceforge.net/Annotation/New.
@@ -68,64 +68,19 @@ Let's filter the dataset one step closer to our final data set. We want to filte
 * `vtools select rare_variants "mut_type = 'nonsynonymous SNV' OR mut_type='stopgain' or mut_type='stoploss' OR mut_type='frameshift deletion' OR mut_type='frameshift insertion'" -t rare_nonsyn_vars 'All rare, nonsynonymous mutations'`
 * Check that your table was created properly with `vtools show tables`.
 
-NOW FILTER BY AVAILABLE MUTATION PREDICTION INFORMATION
-
 #### Perform genetic burden analysis
 Specific details regarding genetic association analyses are available at the website http://varianttools.sourceforge.net/Association/HomePage. First, we will perform a Weighted Sum Statistic via Rank Test, which was published by Madsen and Browning in 2009 (http://varianttools.sourceforge.net/Association/WSS). This test weights each of the variants by their minor allele frequency, and then considers variants in aggregate to assign a statistic to each individual gene. We will implement this test as follows:
 * Check out the details of the test with the command `vtools show test WSSRankTest`.
 * You can perform this analysis with the following command:
     * `vtools associate rare_nonsyn_vars aff -m "WSSRankTest --name wss -p 5000" --group_by region_name --to_db wss -j8 > wss.txt` where rare_nonsyn_vars is the name of the table being usedd, and aff is the name of the phenotype column of interest. `-p 5000` indicates that there will be 5000 permutations performed on the data.
 
-variant_region_name     sample_size_wss num_variants_wss        total_mac_wss   statistic_wss   pvalue_wss 
+![](https://github.com/jlaw9/TRI_Dev/blob/master/variantmanager/wss_results.png)   
  
-ITGA3                   1232            10                      41              43006           0.00079984  
+These results do not account for the relative deleteriousness of each mutation. We can weight each rare variant by their overall deleteriousness with a command such as the following:
+* `vtools associate rare_nonsyn_vars aff --var_info dbNSFP.MetaSVM_rankscore -m "WeightedBurdenBt --name MetaSVM -p 5000 --extern_weight dbNSFP.MetaSVM_rankscore" --group_by region_name --to_db WSS_MetaSVM --force > WSS_MetaSVM.txt`
 
-HMGA2                   1232            3                       8               10596           0.0113977   
+Where MetaSVM is a deleterious classifier that is combines the deleterious predictions of several classifiers such as SIFT and Polyphen.
 
-FBLN2                   1232            20                      69              47736           0.019996    
-
-CACNA1C                 1232            16                      42              39549           0.0327934   
-
-NDE1                    1232            4                       11              13039           0.0463907   
-
-ADORA3                  1230            3                       9               10565           0.109723    
-
-MYH11                   1232            26                      62              51286           0.172827    
-
-WDR11                   1232            9                       16              14260           0.250749    
-
-SORL1                   1232            35                      74              58337           0.288711    
-
-SLC6A2                  1232            7                       30              22579           0.664336    
-
-KIAA0430                1232            16                      73              51877           0.847153    
-
-ABCC1                   1232            30                      58              38260           0.886114    
-
-TRPM3                   1232            17                      51              34442           0.899101    
-
-TSC1                    1232            14                      36              20170           0.994006    
-
-SYNGAP1                 1232            5                       6               6935            0.163836    
-
-PCBD1                   1232            4                       5               5706            0.356643    
-
-SGPL1                   1230            4                       6               5696            0.361638    
-
-FOPNL                   1232            3                       5               4480            0.446553    
-
-GRIN2B                  1232            6                       7               6930            0.509491    
-
-GALNT2                  1232            4                       12              9360            0.639361    
-
-COMT                    1232            2                       3               2022            0.64036     
-
-TNFSF8                  1232            4                       5               3251            0.798202    
-
-SHANK3                  1232            6                       7               4480            0.845155    
-
-WNT5B                   1232            4                       4               2022            0.928072    
- 
 ## References
 1. Faraone SV, Perlis RH, Doyle AE, Smoller JW, Goralnick JJ, Holm- gren MA, Sklar P: Molecular genetics of attention-deficit/hyper- activity disorder. Biol Psychiatry 2005; 57:1313–1323
 2. Stergiakouli E, Thapar A: Fitting the pieces together: current research on the genetic basis of attention-deficit/hyperactiv- ity disorder (ADHD). Neuropsychiatr Dis Treat 2010; 6:551–560
